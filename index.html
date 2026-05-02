@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>kidmilli-traffic-game</title>
+    <meta
+      name="description"
+      content="키드밀리 자꾸 차가 밀리 밈을 바탕으로 한 정적 웹 미니게임 프로젝트"
+    />
+    <meta property="og:title" content="kidmilli-traffic-game" />
+    <meta
+      property="og:description"
+      content="내비 경로 선택에 따라 도착 예정 시간이 빨라지거나 밀리는 운빨형 미니게임"
+    />
+    <meta property="og:image" content="./assets/images/og-image.png" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="phone-frame" aria-label="자꾸 차가 밀리 게임 화면">
+        <div class="screen">
+          <div class="fx-overlay" data-fx-overlay hidden>
+            <div class="fx-overlay__panel" data-fx-panel>
+              <span class="fx-overlay__label" data-fx-label>아무 일도 일어나지 않았습니다</span>
+              <strong class="fx-overlay__value" data-fx-value>±0분</strong>
+            </div>
+          </div>
+          <header class="screen__header">
+            <div class="screen__eyebrow">TRAFFIC MODE</div>
+            <h1>자꾸 차가 밀리</h1>
+            <p>도착 예정 시간이 밀렸습니다</p>
+          </header>
+
+          <div class="view-stack">
+            <section class="view-panel start-screen" data-view="start" aria-label="시작 화면">
+              <section class="status-card status-card--intro" aria-label="현재 상태">
+                <div class="status-card__row">
+                  <span class="status-card__label">목적지</span>
+                  <strong class="status-card__value">SHOW ME THE MONEY 12 녹화장</strong>
+                </div>
+                <div class="status-card__metrics">
+                  <article class="metric">
+                    <span class="metric__label">녹화 시작까지</span>
+                    <strong class="metric__value">20분</strong>
+                  </article>
+                  <article class="metric metric--safe">
+                    <span class="metric__label">시작 여유</span>
+                    <strong class="metric__value">+5분</strong>
+                  </article>
+                </div>
+              </section>
+
+              <section class="map-card" aria-label="내비게이션 지도 카드" data-map-card data-route-layout="main-road">
+                <div class="map-card__hud">
+                  <span>ETA 18:42</span>
+                  <span>정체 주의</span>
+                </div>
+                <div class="map-card__device" aria-hidden="true">
+                  <div class="map-card__screen">
+                    <div class="map-card__topbar">
+                      <div class="map-card__top-actions">
+                        <span class="map-card__tool map-card__tool--compass"></span>
+                        <span class="map-card__tool map-card__tool--sound"></span>
+                        <span class="map-card__tool map-card__tool--moon"></span>
+                      </div>
+                    </div>
+                    <div class="map-card__map">
+                      <div class="map-card__terrain"></div>
+                      <div class="map-card__road map-card__road--horizontal map-card__road--one"></div>
+                      <div class="map-card__road map-card__road--horizontal map-card__road--two"></div>
+                      <div class="map-card__road map-card__road--vertical map-card__road--one"></div>
+                      <div class="map-card__road map-card__road--vertical map-card__road--two"></div>
+                      <div class="map-card__blocks"></div>
+                      <div class="map-card__turn"></div>
+                      <div class="map-card__route map-card__route--primary"></div>
+                      <div class="map-card__route map-card__route--traffic"></div>
+                      <div class="map-card__lane-glow"></div>
+                      <div class="map-card__pin">●</div>
+                      <div class="map-card__nav-arrow"></div>
+                      <div class="map-card__stats">
+                        <strong>600 m</strong>
+                        <span>01:37</span>
+                        <strong>0.9 km</strong>
+                        <span>02:15</span>
+                      </div>
+                      <div class="map-card__zoom">
+                        <button type="button" tabindex="-1">▲</button>
+                        <button type="button" tabindex="-1">▼</button>
+                        <button type="button" tabindex="-1">+</button>
+                        <button type="button" tabindex="-1">−</button>
+                      </div>
+                    </div>
+                    <div class="map-card__bottombar">
+                      <span class="map-card__search"></span>
+                      <span class="map-card__menu"></span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="prompt-card prompt-card--intro" aria-labelledby="start-title">
+                <h2 id="start-title">쇼미 녹화장까지 갈 수 있는 기회는 단 6번입니다.</h2>
+                <p>경로를 고를 때마다 도착 여유 시간이 조금씩 바뀝니다.</p>
+              </section>
+
+              <button class="primary-button" type="button" data-action="start">출발하기</button>
+            </section>
+
+            <section class="view-panel game-screen" data-view="game" aria-label="게임 화면" hidden>
+              <section class="status-card status-card--nav" aria-label="현재 상태">
+                <div class="status-card__topline">
+                  <div class="status-card__row">
+                    <span class="status-card__label">목적지</span>
+                    <strong class="status-card__value">SHOW ME THE MONEY 12 녹화장</strong>
+                  </div>
+                  <div class="turn-chip">
+                    남은 선택 <strong data-remaining-turns>6</strong>
+                  </div>
+                </div>
+                <div class="status-card__metrics">
+                  <article class="metric">
+                    <span class="metric__label">녹화 시작까지</span>
+                    <strong class="metric__value">20분</strong>
+                  </article>
+                  <article class="metric metric--safe">
+                    <span class="metric__label">현재 턴</span>
+                    <strong class="metric__value" data-current-turn>1턴</strong>
+                  </article>
+                </div>
+              </section>
+
+              <section class="buffer-card" aria-label="현재 여유 시간">
+                <div class="buffer-card__topline">
+                  <span class="buffer-card__label" data-buffer-label>현재 여유</span>
+                  <span class="buffer-card__state" data-buffer-state>아슬아슬</span>
+                </div>
+                <strong class="buffer-card__value" data-buffer-minutes>+5분</strong>
+                <span class="buffer-card__hint" data-last-result>출발 준비 완료</span>
+              </section>
+
+              <section class="map-card map-card--nav" aria-label="내비게이션 지도 카드" data-map-card data-route-layout="main-road">
+                <div class="map-card__hud map-card__hud--overlay">
+                  <span class="map-card__eta" data-map-eta>ETA 18:42</span>
+                  <span class="map-card__traffic" data-map-status>정체 주의</span>
+                </div>
+                <div class="map-card__recalc map-card__recalc--overlay">경로 재계산 중...</div>
+                <div class="map-card__device" aria-hidden="true">
+                  <div class="map-card__screen">
+                    <div class="map-card__topbar">
+                      <div class="map-card__top-actions">
+                        <span class="map-card__tool map-card__tool--compass"></span>
+                        <span class="map-card__tool map-card__tool--sound"></span>
+                        <span class="map-card__tool map-card__tool--moon"></span>
+                      </div>
+                    </div>
+                    <div class="map-card__map">
+                      <div class="map-card__terrain"></div>
+                      <div class="map-card__road map-card__road--horizontal map-card__road--one"></div>
+                      <div class="map-card__road map-card__road--horizontal map-card__road--two"></div>
+                      <div class="map-card__road map-card__road--vertical map-card__road--one"></div>
+                      <div class="map-card__road map-card__road--vertical map-card__road--two"></div>
+                      <div class="map-card__blocks"></div>
+                      <div class="map-card__turn"></div>
+                      <div class="map-card__route map-card__route--primary"></div>
+                      <div class="map-card__route map-card__route--traffic"></div>
+                      <div class="map-card__lane-glow"></div>
+                      <div class="map-card__pin">●</div>
+                      <div class="map-card__nav-arrow"></div>
+                      <div class="map-card__stats">
+                        <strong>600 m</strong>
+                        <span>01:37</span>
+                        <strong>0.9 km</strong>
+                        <span>02:15</span>
+                      </div>
+                      <div class="map-card__zoom">
+                        <button type="button" tabindex="-1">▲</button>
+                        <button type="button" tabindex="-1">▼</button>
+                        <button type="button" tabindex="-1">+</button>
+                        <button type="button" tabindex="-1">−</button>
+                      </div>
+                    </div>
+                    <div class="map-card__bottombar">
+                      <span class="map-card__search"></span>
+                      <span class="map-card__menu"></span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="choice-sheet" aria-label="경로 선택 모달">
+                <div class="choice-sheet__handle"></div>
+                <section class="prompt-card prompt-card--sheet" aria-labelledby="prompt-title">
+                  <h2 id="prompt-title">내비가 경로를 다시 계산했습니다. 어느 길로 갈까요?</h2>
+                  <p>추천 경로를 고르면 예상 도착 시간이 즉시 갱신됩니다.</p>
+                </section>
+
+                <section class="choice-list choice-list--sheet" aria-label="경로 선택지">
+                  <button class="choice-button choice-button--sheet" type="button" data-choice="큰길로 간다">
+                    <span class="choice-button__meta">기본 경로</span>
+                    <strong>큰길로 간다</strong>
+                  </button>
+                  <button class="choice-button choice-button--sheet" type="button" data-choice="순환고가도로를 탄다">
+                    <span class="choice-button__meta">고가 우회</span>
+                    <strong>순환고가도로를 탄다</strong>
+                  </button>
+                  <button class="choice-button choice-button--sheet" type="button" data-choice="골목길로 빠진다">
+                    <span class="choice-button__meta">지름길 시도</span>
+                    <strong>골목길로 빠진다</strong>
+                  </button>
+                </section>
+              </section>
+            </section>
+
+            <section class="view-panel result-screen" data-view="result" aria-label="결과 화면" hidden>
+              <section class="status-card status-card--result">
+                <div class="result-badge" data-result-badge>A</div>
+                <h2 class="result-title" data-result-title>녹화장 도착</h2>
+                <p class="result-copy" data-result-copy>플로우는 살아있습니다</p>
+              </section>
+
+              <section class="buffer-card buffer-card--result" aria-label="최종 여유 시간">
+                <span class="buffer-card__label">최종 결과</span>
+                <strong class="buffer-card__value" data-final-buffer>정각 도착</strong>
+                <span class="buffer-card__hint" data-result-grade-text>등급 B</span>
+              </section>
+
+              <div class="result-actions">
+                <button class="primary-button" type="button" data-action="restart">다시하기</button>
+                <button class="secondary-button" type="button" data-action="copy-result">결과 복사하기</button>
+              </div>
+            </section>
+          </div>
+
+          <section class="reaction-area" aria-label="반응 캐릭터 영역" data-reaction-area>
+            <div class="reaction-area__bubble" aria-label="말풍선" data-reaction-bubble>...</div>
+            <div class="reaction-area__avatar" data-reaction-avatar>
+              <img
+                class="reaction-area__image"
+                src="./assets/images/kidmilli-face.png"
+                alt="키드밀리 반응 캐릭터"
+              />
+              <!--
+                kidmilli-face.png가 없으면 실제 이미지 대신 "MILLI" 텍스트가 들어간
+                원형 fallback UI를 표시하도록 유지한다.
+              -->
+              <div
+                class="reaction-area__fallback"
+                role="img"
+                aria-label="MILLI 원형 스티커"
+              >
+                MILLI
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>

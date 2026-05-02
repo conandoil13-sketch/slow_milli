@@ -1,0 +1,37 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="128"
+  height="128"
+  viewBox="0 0 128 128"
+  fill="none"
+>
+  <rect width="128" height="128" rx="24" fill="#FFF4E0" />
+  <path
+    d="M33 74L42 51C43.5 47.2 47.1 44.7 51.2 44.7H78.8C82.9 44.7 86.5 47.2 88 51L97 74"
+    stroke="#1B1B1B"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M27 73.5H101V87C101 91.4 97.4 95 93 95H35C30.6 95 27 91.4 27 87V73.5Z"
+    fill="#FF6B35"
+    stroke="#1B1B1B"
+    stroke-width="6"
+    stroke-linejoin="round"
+  />
+  <circle cx="41" cy="94" r="8" fill="#1B1B1B" />
+  <circle cx="87" cy="94" r="8" fill="#1B1B1B" />
+  <path
+    d="M44 59H84"
+    stroke="#1B1B1B"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M38 73.5L45 57H83L90 73.5"
+    stroke="#1B1B1B"
+    stroke-width="6"
+    stroke-linejoin="round"
+  />
+</svg>
